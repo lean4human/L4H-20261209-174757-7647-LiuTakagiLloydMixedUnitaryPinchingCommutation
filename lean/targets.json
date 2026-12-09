@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174757-7647-LiuTakagiLloydMixedUnitaryPinchingCommutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be qubits. For a bipartite state $\\tau$, write $\\tau_A=\\operatorname{tr}_B\\tau$. When $\\tau_A$ has two distinct eigenvalues, let $P_0,P_1$ be its rank-one spectral projectors and define\n$$\\pi_A(\\tau)=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\,\\tau\\,(P_i\\otimes I_B).$$\n\nProve or disprove that for every non-isotropic mixed-unitary channel $\\Phi$ on $A$ there exists a density matrix $\\rho$ on $A\\otimes B$ such that both $\\rho_A$ and $\\Phi(\\rho_A)$ have two distinct eigenvalues and\n$$\\pi_A\\big((\\Phi\\otimes\\mathrm{id}_B)(\\rho)\\big)\\ne (\\Phi\\otimes\\mathrm{id}_B)\\big(\\pi_A(\\rho)\\big).$$\nOn the left, the spectral projectors are those of the output marginal $\\Phi(\\rho_A)$.",
+          "title": "Liu–Takagi–Lloyd conjecture on marginal pinching of mixed-unitary qubit channels",
+          "value": "The conjecture would identify which mixed-unitary qubit channels can use the sufficient commutation criterion for diagonal-discord monotonicity."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 都是量子比特。对二体态 $\\tau$，记 $\\tau_A=\\operatorname{tr}_B\\tau$。当 $\\tau_A$ 有两个不同的特征值时，取其秩一谱投影 $P_0,P_1$，定义边缘谱夹缩\n$$\\pi_A(\\tau)=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\,\\tau\\,(P_i\\otimes I_B).$$\n\n证明或否证以下命题。对作用在 $A$ 上的每个非各向同性混合酉信道 $\\Phi$，都存在 $A\\otimes B$ 上的密度矩阵 $\\rho$，使得 $\\rho_A$ 和 $\\Phi(\\rho_A)$ 都有两个不同的特征值，并且\n$$\\pi_A\\big((\\Phi\\otimes\\mathrm{id}_B)(\\rho)\\big)\\ne (\\Phi\\otimes\\mathrm{id}_B)\\big(\\pi_A(\\rho)\\big).$$\n左侧的谱投影取自输出边缘态 $\\Phi(\\rho_A)$。",
+          "title": "Liu–Takagi–Lloyd 关于混合酉量子比特信道与边缘谱夹缩的猜想",
+          "value": "这一猜想可确定哪些混合酉量子比特信道适用对角量子失协单调性的交换充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zi-Wen Liu",
+          "Ryuji Takagi",
+          "Seth Lloyd"
+        ],
+        "locator": "Section III.B.2(a), p. 6, the second sentence of the unnumbered conjecture immediately after the probabilistic Hadamard example. “That is, qubit mixed-unitary channels that are not isotropic all fail to satisfy the condition.”",
+        "path": "README.md",
+        "prior_credit": "Liu, Takagi, and Lloyd formulated the mixed-unitary exclusion and established commutation for isotropic qubit channels in Theorem 3. Their probabilistic Hadamard example gives a single failure of commutation.",
+        "revision": "91d025254c609f209f49b276081b6adaa5ea91c3",
+        "sha256": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce"
+      },
+      "state": "preparing",
+      "target_digest": "e7ce491a08a14d655f9bc43e9d6c5f6e0ebb4bbc3a7d2a6c88aa3c29ea9eff78"
+    }
+  }
 }
