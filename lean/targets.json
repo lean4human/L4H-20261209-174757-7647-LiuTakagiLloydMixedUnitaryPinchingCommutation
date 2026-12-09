@@ -24,6 +24,30 @@
           "value": "这一猜想可确定哪些混合酉量子比特信道适用对角量子失协单调性的交换充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The isotropy predicate includes both parameter endpoints, including complete depolarization. Distinct first-marginal eigenvalues keep the witness away from basis choices at degeneracy.",
+        "correspondence": {
+          "conclusion": "Each such channel has a positive semidefinite trace-one two-qubit witness on which output pinching and the channel applied after input pinching give different matrices.",
+          "correspondence": "Linearity moves the local channel through the partial trace over B, giving the actual output first marginal. Each side uses the spectral projectors of the appropriate first marginal, as in equations (10)–(15).",
+          "definitions": "Sections II and III.B define spectral pinching, the mixed-unitary and isotropic classes, and the channel extended with identity on the second system.",
+          "hypotheses": "The map acts on complex two-by-two matrices, is a finite convex mixture of unitary conjugations, and is outside both isotropic forms. Both first marginals of the chosen witness are nondegenerate.",
+          "reviewer": "site-review-Mck-jrX0AgP_AgiU74_trEHrbTOpr2qiJE1btZXapB8",
+          "scope": "A two-qubit witness with both first marginals nondegenerate suffices to establish the paper’s exclusion and specifies a stronger witness. Theorem 3 supplies prior credit for isotropic inclusion. Conjecture 1 has a separate monotonicity conclusion.",
+          "source_statement": "Page 6, second sentence of the unnumbered conjecture after the probabilistic Hadamard example, excludes every non-isotropic mixed-unitary qubit channel from the commuting class."
+        },
+        "dependencies": "Mathlib supplies the finite complex matrix operations, spectral theorem and positivity predicate. The source correspondence uses the block form of the local linear map and the two compositions in equations (10)–(15).",
+        "domains": "The measured and ancillary systems each have dimension two. Entries are complex, mixture weights and the depolarizing parameter are real, and density matrices are positive semidefinite with trace one.",
+        "evidence": {
+          "audit_sha256": "32f96f0dcf754fb391dae1326d72cc1e22c20d3fe9789c7b4d3a94b1fcb5e252",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f684bf1cb7aa1e30781ea2233a838eb72b600ee0f769a5da515f1381f019c4"
+        },
+        "nonvacuity": "The probabilistic Hadamard channel belongs to the mixed-unitary class and fails the criterion of Lemma 2. Theorem 3 implies that this channel is non-isotropic.",
+        "preparer": "site-publication-91d025254c609f209f49b276081b6adaa5ea91c3",
+        "reviewer": "site-review-Mck-jrX0AgP_AgiU74_trEHrbTOpr2qiJE1btZXapB8",
+        "source_sha256": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce",
+        "target_digest": "e7ce491a08a14d655f9bc43e9d6c5f6e0ebb4bbc3a7d2a6c88aa3c29ea9eff78"
+      },
       "source": {
         "authors": [
           "Zi-Wen Liu",
@@ -36,7 +60,7 @@
         "revision": "91d025254c609f209f49b276081b6adaa5ea91c3",
         "sha256": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7ce491a08a14d655f9bc43e9d6c5f6e0ebb4bbc3a7d2a6c88aa3c29ea9eff78"
     }
   }
