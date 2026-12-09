@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero weights are permitted, and the weight sum excludes an empty family. Finite support suffices because the unitary conjugations form a compact subset of a finite-dimensional real vector space of linear maps.",
+      "clause": "mixed-unitary",
+      "conclusion": "This clause fixes the channel class whose non-isotropic members must have a witness.",
+      "definitions": "The finite sum is unitary conjugation with conjugate transpose and real weights cast to complex scalars.",
+      "dependencies": "Mathlib supplies finite sums, scalar casts and the unitary group. The mixture gives complex linearity.",
+      "hypotheses": "The weights are nonnegative and sum to one, and each indexed operator is unitary.",
+      "nonvacuity": "The paper’s probabilistic Hadamard example gives two unitaries with weights one third and two thirds.",
+      "quantifiers": "One finite family of weights and unitaries witnesses mixed-unitarity for every input matrix.",
+      "scope_and_credit": "The mixed-unitary definition is from Section III.B.1, p. 4, where it is also identified with the unital qubit class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the formula is the chosen pure action. At one both branches are complete depolarization, which the non-isotropy premise excludes.",
+      "clause": "isotropic-branches",
+      "conclusion": "On density matrices the branches agree with the two forms in the paper. Density matrices complex-linearly span the qubit matrix space, so the linear extensions are unique.",
+      "definitions": "The two branches use conjugation and conjugation after transpose. The trace factor extends the replacement term from trace-one states to all matrices.",
+      "dependencies": "For Hermitian matrices, entrywise conjugation agrees with transpose, giving the complex-linear matrix extension used here.",
+      "hypotheses": "The parameter lies in the closed unit interval, and the outer non-isotropy premise negates the entire two-branch predicate.",
+      "nonvacuity": "The identity gives a unitary-isotropic instance, and the probabilistic Hadamard example gives a mixed-unitary instance outside isotropy.",
+      "quantifiers": "The real parameter and unitary are fixed existential choices, and the selected branch must hold for every matrix.",
+      "scope_and_credit": "Section III.B.1 and the proof of Theorem 3 give the isotropic definition and display both branches.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ancillary qubit is a specified size within the bipartite setting. The target allows mixed density matrices of any rank.",
+      "clause": "two-qubit-density",
+      "conclusion": "The witness gives a pointwise failure of commutation and thus excludes the channel from the paper’s commuting class.",
+      "definitions": "The joint matrix has complex coefficients. Positive semidefiniteness and trace one define a density matrix.",
+      "dependencies": "Mathlib provides matrix positivity and trace, and the two finite index factors define the four-dimensional composite space.",
+      "hypotheses": "The chosen state must also have nondegenerate input and output first marginals, with the output depending on the channel.",
+      "nonvacuity": "The density domain contains product states with simple first-marginal spectrum. The cited declaration gives a witness meeting all conjuncts for every qualifying channel.",
+      "quantifiers": "Each qualifying channel must admit one state. The product of two two-element indices specifies the two-qubit witness space.",
+      "scope_and_credit": "The paper uses bipartite density matrices in Section II and examples on two qubits in Lemma 2. The fixed declaration records the stronger witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas are defined on all complex matrices, and the two witness marginals have simple Hermitian spectra.",
+      "clause": "marginal-and-local-action",
+      "conclusion": "The output first marginal equals the channel applied to the input first marginal. This identifies the output projectors in the left-hand composition.",
+      "definitions": "Partial trace over the second qubit gives the first marginal. Applying the channel in each first-qubit block gives the local tensor extension.",
+      "dependencies": "Expanding in matrix units of B identifies the block formula with the tensor product of the specified channel on A and the identity on B.",
+      "hypotheses": "The finite mixed-unitary representation gives complex linearity, so the channel can be taken through the finite partial trace sum.",
+      "nonvacuity": "The probabilistic Hadamard mixed-unitary example uses this same local action in the commuting condition.",
+      "quantifiers": "For each pair of first-subsystem indices the trace sums over the second qubit. The same channel acts on every block.",
+      "scope_and_credit": "Section II specifies the partial trace. Section III.B.2 and equations (10)–(15) specify the local channel and identity on B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the witness domain the projectors are unique up to permutation. The arbitrary total extension outside Hermitian input and the basis choice at degeneracy lie outside that domain.",
+      "clause": "spectral-pinching",
+      "conclusion": "The input pinching and output pinching use the spectra of their own arguments, as displayed by the two different bases in Lemma 2.",
+      "definitions": "A normalized eigenvector multiplied by its conjugate transpose gives a rank-one projector. The Kronecker product with identity on B gives the joint sandwiching factor.",
+      "dependencies": "Mathlib supplies the Hermitian eigenvector basis and the Kronecker product. The partial trace identity supplies the stated output domain.",
+      "hypotheses": "The witness marginals are Hermitian with distinct eigenvalues, represented by injectivity of their eigenvalue functions on Fin 2.",
+      "nonvacuity": "The pure first-qubit state has eigenvalues zero and one, and the cited fixed theorem supplies witnesses on which both first-marginal spectra are simple.",
+      "quantifiers": "For each input of the pinching map the sum runs over the two spectral projectors of its current first marginal.",
+      "scope_and_credit": "The pinching definition is in Section II, p. 2. Lemma 2 uses separate input and output projectors in equations (10)–(15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-qubit witness with both first marginals nondegenerate is enough to refute the equality of the two compositions for that channel.",
+      "clause": "mixed-unitary-exclusion",
+      "conclusion": "The matrix inequality is a failure of the commuting condition. Its left side pinches the output, and its right side applies the channel to the pinched input.",
+      "definitions": "The condition compares the local channel after input pinching with output pinching after the channel.",
+      "dependencies": "The two compositions are identified by equations (10)–(15). The output marginal identity gives the relation between the matrix in the nondegeneracy hypothesis and the one used in pinching.",
+      "hypotheses": "Mixed-unitarity and non-isotropy are channel hypotheses. Positivity, trace one and both nondegeneracy conditions specify the witness.",
+      "nonvacuity": "The source establishes one concrete noncommuting mixed-unitary channel in the probabilistic Hadamard example, so the conjecture’s channel class is inhabited.",
+      "quantifiers": "The proposition quantifies over every qualifying qubit map before choosing a two-qubit density matrix for that map.",
+      "scope_and_credit": "Liu, Takagi, and Lloyd propose the exclusion in their second sentence. Theorem 3 establishes isotropic inclusion. The fixed TrureTuring declaration proves the frozen exclusion, and the subsequent numbered conjecture concerns monotonicity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f684bf1cb7aa1e30781ea2233a838eb72b600ee0f769a5da515f1381f019c4",
+  "repository": "lean4human/L4H-20261209-174757-7647-LiuTakagiLloydMixedUnitaryPinchingCommutation",
+  "reviewer_operation": "site-review-Mck-jrX0AgP_AgiU74_trEHrbTOpr2qiJE1btZXapB8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The definitions on pages 2 and 4 and the compositions on page 5 supply every object and condition used by the second sentence on page 6. The frozen goal preserves the channel quantifier and inequality direction, using a two-qubit density matrix whose two first marginals have simple spectra as a sufficient witness. Theorem 3 provides prior credit for isotropic inclusion. The page 6 numbered monotonicity conjecture and the page 10 strong continuity conjecture have distinct conclusions.",
+  "source_digest": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce",
+  "target_id": "proposition"
+}
