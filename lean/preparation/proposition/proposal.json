@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All matrices are complex. A density matrix is positive semidefinite with trace one. A mixed-unitary channel is a finite mixture $\\Phi(X)=\\sum_{j=1}^k p_j U_j X U_j^\\dagger$ with unitary $U_j$, real $p_j\\ge 0$, and $\\sum_{j=1}^k p_j=1$.",
+      "id": "mixed-unitary",
+      "lean_fragment": "def LiuTakagiLloydPinching.IsMixedUnitary (φ : QubitMatrix → QubitMatrix) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (u : Fin k → QubitMatrix),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j = 1) ∧\n    (∀ j, u j ∈ unitaryGroup (Fin 2) ℂ) ∧\n    ∀ a, φ a = ∑ j, (p j : ℂ) • (u j * a * star (u j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The channel $\\Phi$ is isotropic if there are a unitary $U$ and a real $\\gamma\\in[0,1]$ for which either formula below holds for every $X\\in M_2(\\mathbb{C})$.\n$$\\Phi(X)=(1-\\gamma)UXU^\\dagger+\\gamma\\frac{\\operatorname{tr}(X)}{2}I_A.$$\n\n$$\\Phi(X)=(1-\\gamma)UX^{\\mathsf T}U^\\dagger+\\gamma\\frac{\\operatorname{tr}(X)}{2}I_A.$$\nHere $X^{\\mathsf T}$ is the transpose in the computational basis. The second formula gives the complex-linear extension of the antiunitary action on states.",
+      "id": "isotropic-branches",
+      "lean_fragment": "def LiuTakagiLloydPinching.IsIsotropic (φ : QubitMatrix → QubitMatrix) : Prop :=\n  ∃ γ ∈ Set.Icc (0 : ℝ) 1, ∃ u ∈ unitaryGroup (Fin 2) ℂ,\n    (∀ a, φ a = ((1 - γ : ℝ) : ℂ) • (u * a * star u) +\n      (γ : ℂ) • (a.trace / 2) • 1) ∨\n    (∀ a, φ a = ((1 - γ : ℝ) : ℂ) • (u * aᵀ * star u) +\n      (γ : ℂ) • (a.trace / 2) • 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All matrices are complex. A density matrix is positive semidefinite with trace one. A mixed-unitary channel is a finite mixture $\\Phi(X)=\\sum_{j=1}^k p_j U_j X U_j^\\dagger$ with unitary $U_j$, real $p_j\\ge 0$, and $\\sum_{j=1}^k p_j=1$.",
+      "id": "two-qubit-density",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (φ : QubitMatrix → QubitMatrix), IsMixedUnitary φ → ¬ IsIsotropic φ →\n    ∃ ρ : JointMatrix,\n      ρ.PosSemidef ∧ ρ.trace = 1 ∧ IsNondegenerate (partialTraceRight ρ) ∧\n      IsNondegenerate (φ (partialTraceRight ρ)) ∧\n      pinchA (localMap φ ρ) ≠ localMap φ (pinchA ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ and $B$ be qubits. For a bipartite state $\\tau$, write $\\tau_A=\\operatorname{tr}_B\\tau$. When $\\tau_A$ has two distinct eigenvalues, let $P_0,P_1$ be its rank-one spectral projectors and define\n$$\\pi_A(\\tau)=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\,\\tau\\,(P_i\\otimes I_B).$$\n\nProve or disprove that for every non-isotropic mixed-unitary channel $\\Phi$ on $A$ there exists a density matrix $\\rho$ on $A\\otimes B$ such that both $\\rho_A$ and $\\Phi(\\rho_A)$ have two distinct eigenvalues and\n$$\\pi_A\\big((\\Phi\\otimes\\mathrm{id}_B)(\\rho)\\big)\\ne (\\Phi\\otimes\\mathrm{id}_B)\\big(\\pi_A(\\rho)\\big).$$\nOn the left, the spectral projectors are those of the output marginal $\\Phi(\\rho_A)$.",
+      "id": "marginal-and-local-action",
+      "lean_fragment": "noncomputable def LiuTakagiLloydPinching.partialTraceRight (ρ : JointMatrix) : QubitMatrix :=\n  fun a c => ∑ b : Fin 2, ρ (a, b) (c, b)\n\n/-- The action of the channel on the first qubit. -/\ndef LiuTakagiLloydPinching.localMap (φ : QubitMatrix → QubitMatrix)\n    (ρ : JointMatrix) : JointMatrix :=\n  fun a c => φ (fun i j => ρ (i, a.2) (j, c.2)) a.1 c.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ and $B$ be qubits. For a bipartite state $\\tau$, write $\\tau_A=\\operatorname{tr}_B\\tau$. When $\\tau_A$ has two distinct eigenvalues, let $P_0,P_1$ be its rank-one spectral projectors and define\n$$\\pi_A(\\tau)=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\,\\tau\\,(P_i\\otimes I_B).$$",
+      "id": "spectral-pinching",
+      "lean_fragment": "def LiuTakagiLloydPinching.IsNondegenerate (a : QubitMatrix) : Prop :=\n  ∃ h : a.IsHermitian, Function.Injective h.eigenvalues\n\n/-- Pinching by the rank-one spectral projectors of the first marginal, tensored with identity. -/\nnoncomputable def LiuTakagiLloydPinching.pinchA (ρ : JointMatrix) : JointMatrix := by\n  classical\n  exact if h : (partialTraceRight ρ).IsHermitian then\n    let P : Fin 2 → JointMatrix := fun i =>\n      let p : QubitMatrix := fun a c =>\n        h.eigenvectorBasis i a * star (h.eigenvectorBasis i c)\n      p ⊗ₖ (1 : QubitMatrix)\n    ∑ i, P i * ρ * P i\n  else ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zi-Wen Liu, Ryuji Takagi, and Seth Lloyd, *Diagonal quantum discord*, J. Phys. A: Math. Theor. 52, 135301 (2019), DOI 10.1088/1751-8121/ab0774, arXiv:1708.09076v2. Section III.B.2(a), p. 6, the second sentence of the unnumbered conjecture immediately after the probabilistic Hadamard example. “That is, qubit mixed-unitary channels that are not isotropic all fail to satisfy the condition.”",
+      "id": "mixed-unitary-exclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (φ : QubitMatrix → QubitMatrix), IsMixedUnitary φ → ¬ IsIsotropic φ →\n    ∃ ρ : JointMatrix,\n      ρ.PosSemidef ∧ ρ.trace = 1 ∧ IsNondegenerate (partialTraceRight ρ) ∧\n      IsNondegenerate (φ (partialTraceRight ρ)) ∧\n      pinchA (localMap φ ρ) ≠ localMap φ (pinchA ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91d025254c609f209f49b276081b6adaa5ea91c3",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the mixed-unitary exclusion through a two-qubit witness with simple input and output first-marginal spectra. Each pinching uses the first marginal of its own argument.",
+      "credit": "Zi-Wen Liu, Ryuji Takagi, and Seth Lloyd pose the exclusion in Section III.B.2(a), prove isotropic inclusion in Theorem 3, and show noncommutation for a probabilistic Hadamard channel. TrureTuring supplies a formal proof of the frozen exclusion.",
+      "motivation": "Commutation with first-marginal pinching gives a sufficient criterion for diagonal-discord monotonicity. The paper asks which mixed-unitary qubit channels can satisfy it.",
+      "statement": "Let $A$ and $B$ be qubits. For a bipartite state $\\tau$, write $\\tau_A=\\operatorname{tr}_B\\tau$. When $\\tau_A$ has two distinct eigenvalues, let $P_0,P_1$ be its rank-one spectral projectors and define\n$$\\pi_A(\\tau)=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\,\\tau\\,(P_i\\otimes I_B).$$\n\nProve or disprove that for every non-isotropic mixed-unitary channel $\\Phi$ on $A$ there exists a density matrix $\\rho$ on $A\\otimes B$ such that both $\\rho_A$ and $\\Phi(\\rho_A)$ have two distinct eigenvalues and\n$$\\pi_A\\big((\\Phi\\otimes\\mathrm{id}_B)(\\rho)\\big)\\ne (\\Phi\\otimes\\mathrm{id}_B)\\big(\\pi_A(\\rho)\\big).$$\nOn the left, the spectral projectors are those of the output marginal $\\Phi(\\rho_A)$.",
+      "title": "Liu–Takagi–Lloyd conjecture on marginal pinching of mixed-unitary qubit channels"
+    },
+    "zh": {
+      "contribution": "冻结目标要求每个非各向同性混合酉量子比特信道都有两量子比特见证态。夹缩分别取自输入与输出的第一边缘态，且两个边缘态的谱都非简并。",
+      "credit": "Zi-Wen Liu、Ryuji Takagi 与 Seth Lloyd 在第 III.B.2(a) 节提出排除方向。定理 3 给出各向同性信道的交换性，概率 Hadamard 信道给出一个非交换实例。TrureTuring 提供冻结排除命题的形式化证明。",
+      "motivation": "局部信道与第一边缘态的谱夹缩交换，是对角量子失协单调性的一个充分条件。原文考察混合酉量子比特信道适用此条件的范围。",
+      "statement": "设 $A$ 和 $B$ 都是量子比特。对二体态 $\\tau$，记 $\\tau_A=\\operatorname{tr}_B\\tau$。当 $\\tau_A$ 有两个不同的特征值时，取其秩一谱投影 $P_0,P_1$，定义边缘谱夹缩\n$$\\pi_A(\\tau)=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\,\\tau\\,(P_i\\otimes I_B).$$\n\n证明或否证以下命题。对作用在 $A$ 上的每个非各向同性混合酉信道 $\\Phi$，都存在 $A\\otimes B$ 上的密度矩阵 $\\rho$，使得 $\\rho_A$ 和 $\\Phi(\\rho_A)$ 都有两个不同的特征值，并且\n$$\\pi_A\\big((\\Phi\\otimes\\mathrm{id}_B)(\\rho)\\big)\\ne (\\Phi\\otimes\\mathrm{id}_B)\\big(\\pi_A(\\rho)\\big).$$\n左侧的谱投影取自输出边缘态 $\\Phi(\\rho_A)$。",
+      "title": "Liu–Takagi–Lloyd 关于混合酉量子比特信道与边缘谱夹缩的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174757-7647-LiuTakagiLloydMixedUnitaryPinchingCommutation",
+  "review_scope": {
+    "boundary_cases": "The isotropy predicate includes both parameter endpoints, including complete depolarization. Distinct first-marginal eigenvalues keep the witness away from basis choices at degeneracy.",
+    "correspondence": {
+      "conclusion": "Each such channel has a positive semidefinite trace-one two-qubit witness on which output pinching and the channel applied after input pinching give different matrices.",
+      "correspondence": "Linearity moves the local channel through the partial trace over B, giving the actual output first marginal. Each side uses the spectral projectors of the appropriate first marginal, as in equations (10)–(15).",
+      "definitions": "Sections II and III.B define spectral pinching, the mixed-unitary and isotropic classes, and the channel extended with identity on the second system.",
+      "hypotheses": "The map acts on complex two-by-two matrices, is a finite convex mixture of unitary conjugations, and is outside both isotropic forms. Both first marginals of the chosen witness are nondegenerate.",
+      "reviewer": "site-review-Mck-jrX0AgP_AgiU74_trEHrbTOpr2qiJE1btZXapB8",
+      "scope": "A two-qubit witness with both first marginals nondegenerate suffices to establish the paper’s exclusion and specifies a stronger witness. Theorem 3 supplies prior credit for isotropic inclusion. Conjecture 1 has a separate monotonicity conclusion.",
+      "source_statement": "Page 6, second sentence of the unnumbered conjecture after the probabilistic Hadamard example, excludes every non-isotropic mixed-unitary qubit channel from the commuting class."
+    },
+    "dependencies": "Mathlib supplies the finite complex matrix operations, spectral theorem and positivity predicate. The source correspondence uses the block form of the local linear map and the two compositions in equations (10)–(15).",
+    "domains": "The measured and ancillary systems each have dimension two. Entries are complex, mixture weights and the depolarizing parameter are real, and density matrices are positive semidefinite with trace one.",
+    "nonvacuity": "The probabilistic Hadamard channel belongs to the mixed-unitary class and fails the criterion of Lemma 2. Theorem 3 implies that this channel is non-isotropic.",
+    "preparer": "site-publication-91d025254c609f209f49b276081b6adaa5ea91c3",
+    "reviewer": "site-review-Mck-jrX0AgP_AgiU74_trEHrbTOpr2qiJE1btZXapB8",
+    "source_sha256": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce",
+    "target_digest": "e7ce491a08a14d655f9bc43e9d6c5f6e0ebb4bbc3a7d2a6c88aa3c29ea9eff78"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zi-Wen Liu",
+      "Ryuji Takagi",
+      "Seth Lloyd"
+    ],
+    "locator": "Section III.B.2(a), p. 6, the second sentence of the unnumbered conjecture immediately after the probabilistic Hadamard example. “That is, qubit mixed-unitary channels that are not isotropic all fail to satisfy the condition.”",
+    "path": "README.md",
+    "prior_credit": "Liu, Takagi, and Lloyd formulated the mixed-unitary exclusion and established commutation for isotropic qubit channels in Theorem 3. Their probabilistic Hadamard example gives a single failure of commutation.",
+    "revision": "91d025254c609f209f49b276081b6adaa5ea91c3",
+    "sha256": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce"
+  },
+  "source_digest": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce",
+  "sources": {
+    "README.md": {
+      "sha256": "990a321cf21e6081094bac62733d2ebb80ded31df06c736468e4ceb487c2f2ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev LiuTakagiLloydPinching.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n\nabbrev LiuTakagiLloydPinching.JointMatrix :=\n  Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\nopen LiuTakagiLloydPinching\n\n/-- Finite convex mixtures of unitary conjugations. -/\ndef LiuTakagiLloydPinching.IsMixedUnitary (φ : QubitMatrix → QubitMatrix) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (u : Fin k → QubitMatrix),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j = 1) ∧\n    (∀ j, u j ∈ unitaryGroup (Fin 2) ℂ) ∧\n    ∀ a, φ a = ∑ j, (p j : ℂ) • (u j * a * star (u j))\n\n/-- Mixtures of complete depolarization with unitary or antiunitary action on states. -/\ndef LiuTakagiLloydPinching.IsIsotropic (φ : QubitMatrix → QubitMatrix) : Prop :=\n  ∃ γ ∈ Set.Icc (0 : ℝ) 1, ∃ u ∈ unitaryGroup (Fin 2) ℂ,\n    (∀ a, φ a = ((1 - γ : ℝ) : ℂ) • (u * a * star u) +\n      (γ : ℂ) • (a.trace / 2) • 1) ∨\n    (∀ a, φ a = ((1 - γ : ℝ) : ℂ) • (u * aᵀ * star u) +\n      (γ : ℂ) • (a.trace / 2) • 1)\n\n/-- The partial trace over the second qubit. -/\nnoncomputable def LiuTakagiLloydPinching.partialTraceRight (ρ : JointMatrix) : QubitMatrix :=\n  fun a c => ∑ b : Fin 2, ρ (a, b) (c, b)\n\n/-- The action of the channel on the first qubit. -/\ndef LiuTakagiLloydPinching.localMap (φ : QubitMatrix → QubitMatrix)\n    (ρ : JointMatrix) : JointMatrix :=\n  fun a c => φ (fun i j => ρ (i, a.2) (j, c.2)) a.1 c.1\n\n/-- A Hermitian qubit matrix with two distinct eigenvalues. -/\ndef LiuTakagiLloydPinching.IsNondegenerate (a : QubitMatrix) : Prop :=\n  ∃ h : a.IsHermitian, Function.Injective h.eigenvalues\n\n/-- Pinching by the rank-one spectral projectors of the first marginal, tensored with identity. -/\nnoncomputable def LiuTakagiLloydPinching.pinchA (ρ : JointMatrix) : JointMatrix := by\n  classical\n  exact if h : (partialTraceRight ρ).IsHermitian then\n    let P : Fin 2 → JointMatrix := fun i =>\n      let p : QubitMatrix := fun a c =>\n        h.eigenvectorBasis i a * star (h.eigenvectorBasis i c)\n      p ⊗ₖ (1 : QubitMatrix)\n    ∑ i, P i * ρ * P i\n  else ρ\n\ndef wishpool_target_prop : Prop :=\n  ∀ (φ : QubitMatrix → QubitMatrix), IsMixedUnitary φ → ¬ IsIsotropic φ →\n    ∃ ρ : JointMatrix,\n      ρ.PosSemidef ∧ ρ.trace = 1 ∧ IsNondegenerate (partialTraceRight ρ) ∧\n      IsNondegenerate (φ (partialTraceRight ρ)) ∧\n      pinchA (localMap φ ρ) ≠ localMap φ (pinchA ρ)\n",
+    "state": "preparing",
+    "target_digest": "e7ce491a08a14d655f9bc43e9d6c5f6e0ebb4bbc3a7d2a6c88aa3c29ea9eff78"
+  },
+  "target_id": "proposition"
+}
